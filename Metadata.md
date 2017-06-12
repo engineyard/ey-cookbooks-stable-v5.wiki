@@ -57,3 +57,11 @@ Example entry:
     ]
   }
 ```
+
+The above example will generate these rules in the unicorn monitrc:
+
+```
+  if mem > 255.0 MB for 2 cycles then exec "/bin/bash -c '/bin/kill -QUIT `cat /var/run/engineyard/unicorn_worker_todo_12.pid` && sleep 1'"
+  if mem > 255.0 MB for 8 cycles then exec "/bin/bash -c '/bin/kill -TERM `cat /var/run/engineyard/unicorn_worker_todo_12.pid` && sleep 1'"
+  if mem > 255.0 MB for 16 cycles then exec "/bin/bash -c '/bin/kill -KILL `cat /var/run/engineyard/unicorn_worker_todo_12.pid` && sleep 1'"
+```
