@@ -37,3 +37,32 @@ _Applicable only to Unicorn environments_
 Metadata level: Application
 
 Default: `{'quit' => [{}], 'term' => [{'cycles' => 8}]}`
+
+Example entry:
+
+```
+ "worker_termination_conditions" : {
+    "quit" : [
+      {}
+    ],
+    "term" : [
+      {
+        "cycles" : 4
+      },
+      {
+        "cycles" : 2,
+        "memory" : "500"
+      }
+    ],
+    "kill" : [
+      {
+        "cycles" : 2,
+        "memory" : 700
+      },
+      {
+        "cycles" : 4,
+        "memory" : 500
+      }
+    ]
+  }
+```
