@@ -6,11 +6,11 @@
 
 ### nginx_https_port
 
-Applies to: Environment
+Metadata level: Environment
 
 ### nodejs_version
 
-Applies to: Environment
+Metadata level: Environment
 
 ### openssl_ebuild_version
 
