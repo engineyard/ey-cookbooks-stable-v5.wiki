@@ -12,6 +12,18 @@ Metadata level: Environment
 
 Metadata level: Environment
 
+Example:
+
+```
+  "nodejs_version" : "4.2.1-r1"
+```
+
+NOTE:
+
+* The selected version should also be set in the application's package.json file
+* The selected version should be available for the stack. Run `eix net-libs/nodejs-bin` to see the available versions.
+
+
 ### openssl_ebuild_version
 
 ### passenger_grace_time
