@@ -28,11 +28,21 @@ NOTE:
 
 ### passenger_grace_time
 
+_Applicable only to Passenger environments_
+
 Metadata level: Application
 
 Default: 60 (seconds)
 
 ### worker_memory_size
+
+Metadata level: Application
+
+Example:
+
+```
+  "worker_memory_size" : "450"
+```
 
 ### worker_termination_conditions
 
