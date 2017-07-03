@@ -1,0 +1,27 @@
+Under the V5 stack, it is possible to override how our chef recipe works by writing an overlay recipe. The overlay recipe can override part, or all, of our main chef recipes under the [cookbooks directory](https://github.com/engineyard/ey-cookbooks-stable-v5/tree/next-release/cookbooks). In the overlay recipe, you only need to include the parts of the main recipe that you will override; parts that will not be changed can be excluded from the overlay recipe.
+
+## Example
+
+Let's illustrate this with an example. Our [passenger5 recipe](https://github.com/engineyard/ey-cookbooks-stable-v5/tree/next-release/cookbooks/passenger5) installs version 5.0.29 by default. Let's say you want to run the latest version, which is 5.1.5 as of this writing.
+
+The version that will be installed by our passenger5 recipe is set in [attributes/passenger5.rb](https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/passenger5/attributes/passenger5.rb) inside the recipe. To override that part of the passenger5 recipe, just add an empty passenger5 recipe with the overriden `attributes/passenger5.rb` file.
+
+Your overlay passenger5 recipe will look like this:
+
+```
+- passenger5
+  +- attributes/passenger5.rb
+```
+
+`attributes/passenger5.rb` will look like the original [attributes/passenger5.rb](https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/passenger5/attributes/passenger5.rb) file, with your changes added in:
+
+```
+default['passenger5']['version'] = '5.1.5'
+default['passenger5']['port'] = "8000"
+```
+
+During the chef run, your `attributes/passenger5.rb` will be overlaid with the rest of our passenger5 recipe. 
+
+## Experimenting with changes
+
+If you have a running instance and you just want to experiment with chef changes on just that instance, you can directly edit the chef recipes in `/etc/chef/recipes/cookbooks` and then run chef with `sudo PATH=/usr/local/ey_resin/bin:$PATH /home/ey/bin/chef-solo -j /etc/chef/dna.json -c /etc/chef/solo.rb`. This will be slightly faster than doing an `ey-core recipes upload --apply` because it skips uploading your recipes to S3 and then downloading the recipes from S3 to the instance.
