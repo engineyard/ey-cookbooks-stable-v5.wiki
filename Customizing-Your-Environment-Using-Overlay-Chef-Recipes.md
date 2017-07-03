@@ -30,8 +30,8 @@ If you have a running instance and you just want to experiment with chef changes
 
 Below is a partial list of common customizations you can perform using overlay recipes.
 
-- [OpenSSL version]
-- [Passenger version]
+- [OpenSSL version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#openssl-version)
+- [Passenger version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#passenger-version)
 
 #### OpenSSL version
 
