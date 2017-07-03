@@ -32,3 +32,11 @@ Below is a partial list of common customizations you can perform using overlay r
 
 - [OpenSSL version]
 - [Passenger version]
+
+#### OpenSSL version
+
+https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/openssl/attributes/openssl.rb#L2
+
+#### Passenger version
+
+https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/passenger5/attributes/passenger5.rb#L1
