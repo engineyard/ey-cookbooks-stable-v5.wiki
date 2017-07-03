@@ -20,9 +20,11 @@ default['passenger5']['version'] = '5.1.5'
 default['passenger5']['port'] = "8000"
 ```
 
+_NOTE: Even if you're only modifying the line specifying the version, you need to include the whole file, otherwise you may run into chef errors. In this example, if you omit the line `default['passenger5']['port'] = "8000"`, then `default['passenger5']['port']` will  be uninitialized and that will result in a chef error._
+
 During the chef run, your `passenger5/attributes/passenger5.rb` recipe will be overlaid with the rest of our passenger5 recipe. 
 
-NOTE: You do not need to add the overlaid recipe to `ey-custom/recipes/after-main.rb`. 
+_NOTE: You do not need to add the overlaid recipe to `ey-custom/recipes/after-main.rb`._
 
 ## Experimenting with changes
 
