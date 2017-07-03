@@ -4,7 +4,7 @@ Under the V5 stack, it is possible to override how our chef recipe works by writ
 
 Let's illustrate this with an example. Our [passenger5 recipe](https://github.com/engineyard/ey-cookbooks-stable-v5/tree/next-release/cookbooks/passenger5) installs version 5.0.29 by default. Let's say you want to run the latest version, which is 5.1.5 as of this writing.
 
-The version that will be installed by our passenger5 recipe is set in [attributes/passenger5.rb](https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/passenger5/attributes/passenger5.rb) inside the recipe. To override that part of the passenger5 recipe, just add an empty passenger5 recipe with the overriden `attributes/passenger5.rb` file.
+The version that will be installed by our passenger5 recipe is set in [cookbooks/passenger5/attributes/passenger5.rb](https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/passenger5/attributes/passenger5.rb). To override that part of the passenger5 recipe, just add an empty passenger5 recipe with the overriden `attributes/passenger5.rb` file.
 
 Your overlay passenger5 recipe will look like this:
 
@@ -20,7 +20,9 @@ default['passenger5']['version'] = '5.1.5'
 default['passenger5']['port'] = "8000"
 ```
 
-During the chef run, your `attributes/passenger5.rb` will be overlaid with the rest of our passenger5 recipe. 
+During the chef run, your `passenger5/attributes/passenger5.rb` recipe will be overlaid with the rest of our passenger5 recipe. 
+
+NOTE: You do not need to add the overlaid recipe to `ey-custom/recipes/after-main.rb`. 
 
 ## Experimenting with changes
 
