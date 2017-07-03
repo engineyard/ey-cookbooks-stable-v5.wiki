@@ -25,3 +25,10 @@ During the chef run, your `attributes/passenger5.rb` will be overlaid with the r
 ## Experimenting with changes
 
 If you have a running instance and you just want to experiment with chef changes on just that instance, you can directly edit the chef recipes in `/etc/chef/recipes/cookbooks` and then run chef with `sudo PATH=/usr/local/ey_resin/bin:$PATH /home/ey/bin/chef-solo -j /etc/chef/dna.json -c /etc/chef/solo.rb`. This will be slightly faster than doing an `ey-core recipes upload --apply` because it skips uploading your recipes to S3 and then downloading the recipes from S3 to the instance.
+
+## Common Customizations
+
+Below is a partial list of common customizations you can perform using overlay recipes.
+
+- [OpenSSL version]
+- [Passenger version]
