@@ -34,6 +34,14 @@ Metadata level: Application
 
 Default: 60 (seconds)
 
+### ruby_version
+
+Metadata level: Environment
+
+NOTE:
+
+* The selected version should be available for the stack. Run `eix dev-lang/ruby` to see the available versions.
+
 ### worker_memory_size
 
 Metadata level: Application
