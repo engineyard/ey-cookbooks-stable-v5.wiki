@@ -34,8 +34,26 @@ If you have a running instance and you just want to experiment with chef changes
 
 Below is a partial list of common customizations you can perform using overlay recipes.
 
+- [Nginx version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#nginx-version)
 - [OpenSSL version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#openssl-version)
 - [Passenger version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#passenger-version)
+
+#### Set the Nginx version
+
+Edit `cookbooks/nginx/attributes/default.rb` (copy the contents from https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/nginx/attributes/default.rb). Change the line that sets the value for `default['nginx']['version']` to set the version you prefer:
+
+```
+default['nginx']['version'] = '1.12.1'
+```
+
+As of this writing the available Nginx versions are:
+- 1.6.3
+- 1.6.3-r1
+- 1.6.3-r2
+- 1.8.1
+- 1.8.1-r1
+- 1.8.1-r2
+- 1.10.0
 
 #### Set the OpenSSL version
 
