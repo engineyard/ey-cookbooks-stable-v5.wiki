@@ -40,11 +40,13 @@ Below is a partial list of common customizations you can perform using overlay r
 
 #### Set the Nginx version
 
-Edit `cookbooks/nginx/attributes/default.rb` (copy the contents from https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/nginx/attributes/default.rb). Change the line that sets the value for `default['nginx']['version']` to set the version you prefer:
+Edit `cookbooks/nginx/attributes/default.rb`:
 
 ```
 default['nginx']['version'] = '1.12.1'
 ```
+
+https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/nginx/attributes/default.rb#L3
 
 As of this writing the available Nginx versions are:
 - 1.6.3
