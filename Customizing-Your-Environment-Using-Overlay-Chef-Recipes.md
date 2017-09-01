@@ -48,14 +48,7 @@ default['nginx']['version'] = '1.12.1'
 
 https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/nginx/attributes/default.rb#L3
 
-As of this writing the available Nginx versions are:
-- 1.6.3
-- 1.6.3-r1
-- 1.6.3-r2
-- 1.8.1
-- 1.8.1-r1
-- 1.8.1-r2
-- 1.10.0
+To see the list of available versions, ssh to an instance and run `eix www-servers/nginx`.
 
 #### Set the OpenSSL version
 
@@ -67,6 +60,8 @@ default.openssl.version = node.engineyard.metadata('openssl_ebuild_version','1.0
 ```
 
 https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/openssl/attributes/openssl.rb#L2
+
+To see the list of available versions, ssh to an instance and run `eix dev-libs/openssl`.
 
 #### Set the Passenger version
 
