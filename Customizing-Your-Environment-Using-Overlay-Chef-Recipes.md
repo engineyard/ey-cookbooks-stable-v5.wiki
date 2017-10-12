@@ -73,3 +73,5 @@ default['passenger5']['port'] = "8000"
 ```
 
 https://github.com/engineyard/ey-cookbooks-stable-v5/blob/next-release/cookbooks/passenger5/attributes/passenger5.rb#L1
+
+_NOTE: Our chef recipes do not restart Passenger, as doing this in a chef run can result in a simultaneous restart across all application instances, causing downtime. However, a restart is needed to run the newer Passenger version. To restart Passenger, please run `sudo monit restart passenger_APPNAME_8000` on all app instances. We recommend doing this on a staggered basis to avoid downtime._
