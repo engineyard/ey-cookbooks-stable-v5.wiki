@@ -37,6 +37,7 @@ Below is a partial list of common customizations you can perform using overlay r
 - [Nginx version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#nginx-version)
 - [OpenSSL version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#openssl-version)
 - [Passenger version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#passenger-version)
+- [php.ini](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#override-phpini)
 
 #### Set the Nginx version
 
