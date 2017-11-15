@@ -38,6 +38,7 @@ Below is a partial list of common customizations you can perform using overlay r
 - [OpenSSL version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#openssl-version)
 - [Passenger version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#passenger-version)
 - [php.ini](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#override-phpini)
+- [sshd_config](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#override-sshdconfig)
 
 #### Set the Nginx version
 
@@ -79,6 +80,10 @@ _NOTE: Our chef recipes do not restart Passenger, as doing this in a chef run ca
 
 #### Override php.ini
 
-Edit `cookbooks/php/files/default/php.ini` (get the contents from https://raw.githubusercontent.com/engineyard/ey-cookbooks-stable-v5/next-release/cookbooks/php/files/default/php.ini)
+Edit `cookbooks/php/files/default/php.ini`. You can get the default php.ini from https://raw.githubusercontent.com/engineyard/ey-cookbooks-stable-v5/next-release/cookbooks/php/files/default/php.ini)
 
 After the chef run, you will need to run `sudo monit restart php-fpm` on all application instances to have PHP-FPM  load the new values in php.ini.
+
+#### Override sshd_config
+
+Edit `cookbooks/ey-monitor/files/default/sshd_config`. You can get the default sshd_config from https://raw.githubusercontent.com/engineyard/ey-cookbooks-stable-v5/next-release/cookbooks/ey-monitor/files/default/sshd_config.
