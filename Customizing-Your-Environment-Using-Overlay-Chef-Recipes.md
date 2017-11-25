@@ -39,6 +39,7 @@ Below is a partial list of common customizations you can perform using overlay r
 - [Passenger version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#passenger-version)
 - [php.ini](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#override-phpini)
 - [sshd_config](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#override-sshd_config)
+- [Yarn version](https://github.com/engineyard/ey-cookbooks-stable-v5/wiki/Customizing-Your-Environment-Using-Overlay-Chef-Recipes#yarn-version)
 
 #### Set the Nginx version
 
@@ -87,3 +88,9 @@ After the chef run, you will need to run `sudo monit restart php-fpm` on all app
 #### Override sshd_config
 
 Edit `cookbooks/ey-monitor/files/default/sshd_config`. You can get the default sshd_config from https://raw.githubusercontent.com/engineyard/ey-cookbooks-stable-v5/next-release/cookbooks/ey-monitor/files/default/sshd_config.
+
+#### Set version of Yarn to be installed
+
+- Edit `cookbooks/node/attributes/yarn.rb` to reflect the version you want, for example '1.2.1'.
+- Copy `cookbooks/node/files/default/yarn-0.21.3.ebuild` to `cookbooks/node/files/default/yarn-<your_version>.ebuild`
+- Edit `cookbooks/node/files/default/yarn-1.2.0.ebuild` and change `S="${WORKDIR}/dist"` to be `S="${WORKDIR}/yarn-v${PV}"`
